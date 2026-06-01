@@ -1,0 +1,59 @@
+{% extends 'base.html' %}    
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow border-0 text-center" style="border-radius: 16px; overflow: hidden; background-color: #ffffff;">
+                
+                <div class="py-4 text-white" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                    <div class="display-4 mb-1"><i class="fas fa-file-invoice text-warning"></i></div>
+                    <h3 class="font-weight-bold mb-0" style="color: #ffffff;">Statement of Examination Performance</h3>
+                    <p class="mb-0 text-white-50 small">Verified Official Core Analytics Metric Record Output</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="row justify-content-center mb-5">
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded shadow-inner bg-light" style="border-radius: 12px;">
+                                <h6 class="text-uppercase text-secondary tracking-wider font-weight-bold mb-2">Aggregated Score</h6>
+                                <div class="display-3 font-weight-black text-primary mb-0" style="font-weight: 900; color: #3b82f6 !important;">{{ score }}</div>
+                                <div class="text-muted font-weight-bold mt-1" style="border-top: 1px solid #cbd5e1; padding-top: 5px;">Out of {{ exam.total_marks }} Pts Max</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive border rounded" style="border-radius: 10px;">
+                        <table class="table table-striped mb-0 align-middle">
+                            <tbody>
+                                <tr>
+                                    <td class="text-left font-weight-bold text-secondary px-4 py-3"><i class="fas fa-chalkboard-teacher mr-2 text-muted"></i> Examination Proctor Boss</td>
+                                    <td class="text-right font-weight-bold text-dark px-4 py-3">Prof. {{ exam.professor }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left font-weight-bold text-secondary px-4 py-3"><i class="fas fa-bookmark mr-2 text-muted"></i> Exam Name / Module Identity</td>
+                                    <td class="text-right font-weight-bold text-primary px-4 py-3">{{ exam.name }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left font-weight-bold text-secondary px-4 py-3"><i class="fas fa-scroll mr-2 text-muted"></i> Assigned Target Paper Title</td>
+                                    <td class="text-right text-secondary font-weight-medium px-4 py-3">{{ exam.question_paper.qPaperTitle }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+                
+                <div class="card-footer bg-light p-3 border-0">
+                    <p class="mb-0 text-muted small"><i class="fas fa-shield-alt text-success mr-1"></i> Data values locked and committed to secondary database registers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .shadow-inner { box-shadow: inset 0 2px 4px rgba(0,0,0,0.04); }
+</style>
+{% endblock %}

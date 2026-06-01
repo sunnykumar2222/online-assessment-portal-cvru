@@ -1,0 +1,120 @@
+{% extends 'base_faculty.html' %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+                
+                <div class="card-header py-4 text-center text-white" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+                    <h3 class="font-weight-bold mb-1" style="color: #ffffff;"><i class="fas fa-file-signature mr-2" style="color: #ffffff;"></i> Step 2: Create Question Paper</h3>
+                    <p class="mb-0 text-white-50 small">Title your examination paper and select your questions below.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5" style="background-color: #fdfdfd;">
+                    <form method="POST" action="{% url 'faculty-add_question_paper' %}" id="questionPaperForm">
+                        {% csrf_token %}
+
+                        <div class="form-group mb-4">
+                            <label for="id_qPaperTitle" class="font-weight-bold mb-2" style="color: #4a3636; font-size: 1.1em;">
+                                <i class="fas fa-heading mr-1 text-primary"></i> Question Paper Title
+                            </label>
+                            <input type="text" name="qPaperTitle" id="id_qPaperTitle" class="form-control form-control-lg border-primary shadow-sm" style="border-radius: 8px; color: #444;" placeholder="e.g., Mid-Term Mathematics Core Paper" required value="{{ examform.qPaperTitle.value|default_if_none:'' }}">
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="font-weight-bold mb-2" style="color: #4a3636; font-size: 1.1em;">
+                                <i class="fas fa-tasks mr-1 text-success"></i> Select Questions Matrix 
+                                <span class="text-muted font-weight-normal small ml-1">(Check all that apply)</span>
+                            </label>
+
+                            <div class="px-3 py-3 border rounded shadow-inner" style="background-color: #ffffff; border-color: #ced4da !important; height: 450px; overflow-y: auto; border-radius: 10px;">
+                                <div class="question-checkbox-list">
+                                    {{ examform.questions }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="text-center">
+                            <button class="btn btn-lg btn-success shadow px-5 py-3 font-weight-bold text-white transition-all" type="submit" style="border-radius: 30px; letter-spacing: 0.5px;">
+                                Save Paper & Proceed <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* target Django's unstyled UL list structure */
+    .question-checkbox-list ul {
+        list-style-type: none !important;
+        padding-left: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Wrap each question container neatly */
+    .question-checkbox-list li {
+        margin-bottom: 12px !important;
+        background-color: #f8f9fa !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Highlight box color when hovering over a question row */
+    .question-checkbox-list li:hover {
+        background-color: #f0fdf4 !important; /* light green hover */
+        border-color: #bbf7d0 !important;
+        transform: translateX(4px);
+    }
+
+    /* THIS IS THE FIX: Django wraps the input INSIDE the label. 
+       We make the label a flexbox so the checkbox and text sit side-by-side perfectly.
+    */
+    .question-checkbox-list label {
+        display: flex !important;
+        align-items: flex-start !important; /* Locks alignment to the top */
+        padding: 16px 18px !important;
+        margin: 0 !important;
+        cursor: pointer !important;
+        width: 100% !important;
+        font-weight: 500 !important;
+        color: #334155 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.8 !important; /* Increased line-height for better readability */
+        
+        /* MAGIC BULLET: This forces the browser to respect the \n line breaks in your Python code! */
+        white-space: pre-wrap !important; 
+    }
+
+    /* Target the HTML checkbox inputs directly */
+    .question-checkbox-list input[type="checkbox"] {
+        flex-shrink: 0 !important; /* Prevents the checkbox from squishing */
+        width: 22px !important;
+        height: 22px !important;
+        margin-right: 18px !important;
+        margin-top: 4px !important; /* Pushes the checkbox down to perfectly align with text */
+        cursor: pointer !important;
+        accent-color: #10b981; /* Modern browsers green active indicator tint */
+    }
+
+    /* Beautiful shadow adjustment */
+    .shadow-inner {
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    /* Transition-all helper styling */
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+    .transition-all:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3) !important;
+    }
+</style>
+{% endblock %}

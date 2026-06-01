@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap-material-design@4.1.1/dist/css/bootstrap-material-design.min.css" integrity="sha384-wXznGJNEXNG1NFsbm0ugrLFMQPWswR3lds2VeinahP8N0zJw9VWSopbjv2x7WCvX" crossorigin="anonymous">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; min-height: 100vh; overflow-x: hidden; }
+        .hero-nav { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 1.25rem 2rem; box-shadow: 0 4px 12px rgba(30, 60, 114, 0.15); }
+        .hero-title { font-weight: 800; font-size: 2.75rem; letter-spacing: -1px; color: #0f172a; line-height: 1.2; }
+        .section-box { background-color: #ffffff; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        .btn-portal { font-weight: 600; padding: 0.75rem 2rem; border-radius: 8px; font-size: 1rem; transition: all 0.2s ease-in-out; text-transform: none; margin: 0.5rem; }
+        .btn-professor { background-color: #10b981 !important; color: #ffffff !important; }
+        .btn-professor:hover { background-color: #059669 !important; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,185,129,0.2); }
+        .btn-student { background-color: #3b82f6 !important; color: #ffffff !important; }
+        .btn-student:hover { background-color: #2563eb !important; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59,130,246,0.2); }
+        .btn-outline-custom { border: 2px solid #cbd5e1 !important; color: #475569 !important; background: transparent !important; }
+        .btn-outline-custom:hover { background-color: #f1f5f9 !important; border-color: #94a3b8 !important; }
+        .hero-image { max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); transition: transform 0.4s ease; }
+        .hero-image:hover { transform: scale(1.01); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar hero-nav">
+        <span class="navbar-brand font-weight-bold text-white p-0" style="font-size: 1.4rem;">
+            <i class="fas fa-graduation-cap text-warning mr-2"></i>Exam<span class="text-warning">Portal</span>
+        </span>
+    </nav>
+
+    <div class="container my-5 py-2 py-md-5">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-6 pr-lg-5 order-2 order-lg-1 mt-5 mt-lg-0">
+                <span class="badge badge-pill badge-primary px-3 py-2 mb-3" style="background-color: #dbeafe; color: #1e40af; font-weight: 600;">Scholars Testing Framework</span>
+                <h1 class="hero-title mb-4"> Online Assessment System for CVRU </h1>
+                <p class="text-muted leading-relaxed mb-4" style="font-size: 1.1rem;">
+                    Our system pairs flexible exam builders for instructors with smooth, focused testing dashboards for scholars. Built with comprehensive timing watchdogs and focus verification mechanics, we make academic grading clear, validated, and efficient.
+                </p>
+
+                <div class="section-box mt-4">
+                    <h4 class="font-weight-bold text-dark mb-3"><i class="fas fa-user-tie text-success mr-2"></i>Instructors Portal</h4>
+                    <p class="small text-muted mb-3">Create complex problem questions, configure test parameters, and monitor student execution records matrix sheets instantly.</p>
+                    <div class="d-flex flex-wrap">
+                        <a href="{% url 'faculty-login' %}" class="btn btn-portal btn-professor shadow-sm m-1">Sign In</a>
+                        <a href="{% url 'faculty-register' %}" class="btn btn-portal btn-outline-custom m-1">Create Account</a>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <h4 class="font-weight-bold text-dark mb-3"><i class="fas fa-user-graduate text-primary mr-2"></i>Scholars Portal</h4>
+                    <p class="small text-muted mb-3">Review scheduled exams, access upcoming test environments, and access historical performance transcripts securely.</p>
+                    <div class="d-flex flex-wrap">
+                        <a href="{% url 'login' %}" class="btn btn-portal btn-student shadow-sm m-1">Sign In</a>
+                        <a href="{% url 'register' %}" class="btn btn-portal btn-outline-custom m-1">Create Account</a>
+                    </div>
+                </div>
+
+                <div class="section-box" style="border-left: 4px solid #f59e0b;">
+                    <h4 class="font-weight-bold text-dark mb-2"><i class="fas fa-trophy text-warning mr-2"></i>Public Registry</h4>
+                    <p class="small text-muted mb-3">View public podium benchmarks and top-performing semester scholar aggregates instantly.</p>
+                    <a href="{% url 'public-leaderboard' %}" class="btn btn-warning font-weight-bold p-3 px-4 shadow-sm" style="border-radius: 30px; background-color: #f59e0b; color: #fff; border: none; text-transform: none;">
+                        <i class="fas fa-crown mr-2"></i>View Semester Hall of Fame
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 order-1 order-lg-2 text-center text-lg-right">
+                <img src="{% static 'img/about.jpg' %}" alt="Portal System Infrastructure Overview" class="hero-image img-fluid">
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

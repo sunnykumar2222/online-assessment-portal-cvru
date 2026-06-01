@@ -1,0 +1,87 @@
+{% load static %}
+
+<input type="checkbox" id="check" class="d-none">
+<label for="check" class="sidebar-toggle-btn shadow-sm d-md-none">
+    <i class="fas fa-bars"></i> Menu
+</label>
+
+<div class="sidebar shadow-sm">
+    <div class="sidebar-header">Main Menu</div>
+    <ul>
+        <li>
+            <a href="{% url 'index' %}" class="sidebar-link"><i class="fas fa-home"></i> Student Dashboard</a>
+        </li>
+    </ul>
+
+    <div class="sidebar-header mt-3">Examinations</div>
+    <ul>
+        <li>
+            <a href="{% url 'view_exams_student' %}" class="sidebar-link"><i class="fas fa-file-alt"></i> Active Exams</a>
+        </li>
+    </ul>
+
+    <div class="sidebar-header mt-3">Transcripts & Summary</div>
+    <ul>
+        <li>
+            <a href="{% url 'view_students_attendance' %}" class="sidebar-link"><i class="fas fa-user-check"></i> Attendance Record</a>
+        </li>
+        <li>
+            <a href="{% url 'student-previous' %}" class="sidebar-link"><i class="fas fa-chart-line"></i> Master Results</a>
+        </li>
+    </ul>
+
+    <div class="sidebar-header mt-3">System Actions</div>
+    <ul>
+        <li>
+            <a href="{% url 'email-student-pref' %}" class="sidebar-link"><i class="fas fa-sliders-h"></i> General Settings</a>
+        </li>
+        <li>
+            <form id="student_logout_form" action="{% url 'logout' %}" method="POST" class="m-0 p-0">
+                {% csrf_token %}
+                <a href="javascript:{}" onclick="document.getElementById('student_logout_form').submit();" class="sidebar-link text-danger">
+                    <i class="fas fa-sign-out-alt text-danger"></i> Secure Logout
+                </a>
+            </form>
+        </li>
+    </ul>
+</div>
+
+<style>
+    /* Premium Sidebar Layout */
+    .sidebar {
+        width: 260px; height: 100vh; background-color: #ffffff; position: fixed;
+        top: 65px; left: -260px; /* Hidden by default on mobile */
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1040; overflow-y: auto; border-right: 1px solid #e2e8f0;
+    }
+    
+    .sidebar-header {
+        font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;
+        letter-spacing: 1.2px; padding: 1rem 1.5rem 0.5rem 1.5rem;
+    }
+    
+    .sidebar ul { padding: 0; margin: 0; list-style: none; }
+    
+    .sidebar-link {
+        display: flex; align-items: center; padding: 0.75rem 1.5rem; color: #475569;
+        font-weight: 500; font-size: 0.95rem; transition: all 0.2s ease; text-decoration: none !important;
+    }
+    
+    .sidebar-link:hover { background-color: #eff6ff; color: #3b82f6; padding-left: 1.8rem; }
+    .sidebar-link i { width: 30px; font-size: 1.1rem; color: #94a3b8; transition: color 0.2s ease; }
+    .sidebar-link:hover i { color: #3b82f6; }
+
+    /* Mobile Toggle Button Logic */
+    .sidebar-toggle-btn {
+        position: fixed; top: 13px; right: 15px; z-index: 1050; background: #ffffff;
+        border-radius: 8px; padding: 6px 12px; color: #334155; font-weight: 600;
+        cursor: pointer; border: 1px solid #e2e8f0;
+    }
+    #check:checked ~ .sidebar { left: 0; box-shadow: 10px 0 20px rgba(0,0,0,0.1); }
+
+    /* Desktop View Overrides */
+    @media (min-width: 768px) {
+        .sidebar { left: 0; top: 75px; } /* Always pinned on desktop */
+        .content-body { margin-left: 260px; } /* Push main content over */
+    }
+</style>

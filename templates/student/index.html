@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+    
+    {% include 'partials/_messages.html' %}
+    
+    <div class="bg-white rounded shadow-sm p-4 p-md-5 mb-5 border-left" style="border-left-width: 5px !important; border-left-color: #3b82f6 !important;">
+        <h2 class="font-weight-bold text-dark mb-2">Student Dashboard</h2>
+        <p class="text-muted lead mb-0">Navigate your academic workspace, track your exams, and monitor your performance.</p>
+    </div>
+    
+    <div class="row">
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'view_exams_student' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-primary mb-3 mx-auto">
+                            <i class="fas fa-file-alt text-primary fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Active Exams</h5>
+                        <p class="text-muted small mb-0">View and enter your scheduled upcoming examinations.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'student-previous' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-info mb-3 mx-auto">
+                            <i class="fas fa-chart-line text-info fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Master Results</h5>
+                        <p class="text-muted small mb-0">Check your attendance and access past performance transcripts.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'email-student-pref' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-dark mb-3 mx-auto">
+                            <i class="fas fa-sliders-h text-secondary fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Account Settings</h5>
+                        <p class="text-muted small mb-0">Manage your profile, email preferences, and security details.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 mb-4">
+            <a href="{% url 'public-leaderboard' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-bottom: 4px solid #f59e0b;">
+                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-circle bg-white shadow-sm mr-4">
+                                <i class="fas fa-crown text-warning fa-2x"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-weight-bold text-dark mb-1">Global Rankings</h4>
+                                <p class="text-muted small mb-0">See where you stand against your peers in the Semester Hall of Fame.</p>
+                            </div>
+                        </div>
+                        <div class="d-none d-md-block">
+                            <span class="btn btn-warning font-weight-bold shadow-sm px-4 rounded-pill text-white">View Leaderboard <i class="fas fa-arrow-right ml-2"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-circle { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .bg-light-primary { background-color: #eff6ff; }
+    .bg-light-info { background-color: #e0f2fe; }
+    .bg-light-dark { background-color: #f1f5f9; }
+    
+    .dashboard-card { transition: all 0.3s ease; border-radius: 12px; }
+    .dashboard-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+</style>
+{% endblock %}

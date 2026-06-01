@@ -1,0 +1,49 @@
+{% extends 'base_faculty.html' %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+                
+                <div class="card-header py-4 text-center text-white" style="background: linear-gradient(135deg, #2c3e50 0%, #111827 100%);">
+                    <h3 class="font-weight-bold mb-1" style="color: #ffffff;"><i class="fas fa-calendar-alt mr-2" style="color: #ffffff;"></i> Step 3: Schedule Live Examination</h3>
+                    <p class="mb-0 text-white-50 small">Deploy your saved question papers to active student channels.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5" style="background-color: #fdfdfd;">
+                    <form method="POST" action="{% url 'view_exams' %}">
+                        {% csrf_token %}
+                        
+                        <div class="django-form-wrapper">
+                            {{ examform.as_p }}
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="text-center">
+                            <button class="btn btn-lg btn-dark shadow px-5 py-3 font-weight-bold text-white transition-all" type="submit" style="border-radius: 30px; letter-spacing: 0.5px; background-color: #1e293b; border: none;">
+                                Finalize & Launch Exam <i class="fas fa-rocket ml-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .django-form-wrapper p { margin-bottom: 1.5rem !important; }
+    .django-form-wrapper label { font-weight: 600 !important; color: #334155 !important; margin-bottom: 0.5rem !important; display: block; }
+    .django-form-wrapper input, .django-form-wrapper select {
+        display: block; width: 100%; padding: 0.5rem 0.75rem; font-size: 1rem; color: #334155;
+        background-color: #fff; border: 1px solid #cbd5e1; border-radius: 8px !important;
+    }
+    .django-form-wrapper input:focus, .django-form-wrapper select:focus {
+        border-color: #3b82f6 !important; box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15) !important; outline: none;
+    }
+    .transition-all { transition: all 0.3s ease; }
+    .transition-all:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(30, 41, 59, 0.2) !important; }
+</style>
+{% endblock %}

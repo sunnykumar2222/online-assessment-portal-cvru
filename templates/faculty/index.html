@@ -1,0 +1,102 @@
+{% extends 'base_faculty.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+    
+    {% include 'partials/_messages.html' %}
+    
+    <div class="bg-white rounded shadow-sm p-4 p-md-5 mb-5 border-left" style="border-left-width: 5px !important; border-left-color: #10b981 !important;">
+        <h2 class="font-weight-bold text-dark mb-2">Instructor Control Center</h2>
+        <p class="text-muted lead mb-0">Follow the workflow below to construct, schedule, and evaluate your examinations.</p>
+    </div>
+    
+    <div class="row">
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'faculty-addquestions' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-primary mb-3 mx-auto">
+                            <i class="fas fa-plus-circle text-primary fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Step 1: Add Questions</h5>
+                        <p class="text-muted small mb-0">Create new questions to build up your master question bank.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'faculty-add_question_paper' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-success mb-3 mx-auto">
+                            <i class="fas fa-file-signature text-success fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Step 2: Build Paper</h5>
+                        <p class="text-muted small mb-0">Group your saved questions into a specific examination paper.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="{% url 'view_exams' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle bg-light-dark mb-3 mx-auto">
+                            <i class="fas fa-rocket text-dark fa-2x"></i>
+                        </div>
+                        <h5 class="font-weight-bold text-dark">Step 3: Launch Exam</h5>
+                        <p class="text-muted small mb-0">Set timing parameters and deploy the paper to students.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <a href="{% url 'faculty-result' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card" style="border-bottom: 4px solid #3b82f6;">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-circle bg-light-info mr-4">
+                            <i class="fas fa-chart-bar text-info fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-weight-bold text-dark mb-1">Step 4: View Results</h5>
+                            <p class="text-muted small mb-0">Analyze student performance grades and export matrix tables.</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <a href="{% url 'public-leaderboard' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm dashboard-card" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-bottom: 4px solid #f59e0b;">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-circle bg-white shadow-sm mr-4">
+                            <i class="fas fa-trophy text-warning fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-weight-bold text-dark mb-1">Public Hall of Fame</h5>
+                            <p class="text-muted small mb-0">View the public podium ranking for top performing scholars.</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-circle { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .bg-light-primary { background-color: #eff6ff; }
+    .bg-light-success { background-color: #f0fdf4; }
+    .bg-light-dark { background-color: #f1f5f9; }
+    .bg-light-info { background-color: #e0f2fe; }
+    
+    .dashboard-card { transition: all 0.3s ease; border-radius: 12px; }
+    .dashboard-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+</style>
+{% endblock %}

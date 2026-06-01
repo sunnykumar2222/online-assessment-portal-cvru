@@ -1,0 +1,80 @@
+{% extends 'base_auth.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="card border-0 shadow-lg my-5" style="border-radius: 1rem; overflow: hidden;">
+                <div class="card-body p-0">
+                    <div class="row">
+                        <div class="col-lg-5 d-none d-lg-block" style="background: url('{% static 'img/registration.jpg' %}') center center; background-size: cover;">
+                        </div>
+                        
+                        <div class="col-lg-7">
+                            <div class="p-5">
+                                <div class="text-center mb-4">
+                                    <h4 class="font-weight-bold text-dark mb-2">Register Student Account</h4>
+                                    <p class="text-muted small">Create your profile to access semester examinations.</p>
+                                </div>
+                                
+                                {% include 'partials/_messages.html' %}
+
+                                <form action="{% url 'register' %}" method="post" enctype="multipart/form-data" class="django-form-wrapper">
+                                    {% csrf_token %}
+                                    
+                                    <div class="form-group mb-3">
+                                        <label class="small font-weight-bold text-dark">{{ student_form.username.label_tag }}</label>
+                                        {{ student_form.username }}
+                                        <div class="invalid-feedback" style="display: none;"><p></p></div>
+                                        <p class="text-sm text-success usernamevalidOut mt-1 mb-0"></p>
+                                    </div>
+
+                                    <div class="form-group mb-3">
+                                        <label class="small font-weight-bold text-dark">Email Address</label>
+                                        {{ student_form.email }}
+                                        <div class="email-feedback invalid-feedback" style="display: none"><p></p></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        {{ student_info_form.as_p }}
+                                    </div>
+
+                                    <div class="form-group mb-4 position-relative">
+                                        <label class="small font-weight-bold text-dark">{{ student_form.password.label_tag }}</label>
+                                        {{ student_form.password }}
+                                        <small class="float-right showPasswordToggle" style="cursor: pointer; position: absolute; right: 15px; top: 38px; font-weight: bold; color: #3b82f6;">SHOW</small>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg btn-block rounded-pill font-weight-bold shadow-sm transition-all mt-4">Complete Registration</button>
+                                </form>
+                                
+                                <hr class="my-4">
+                                
+                                <div class="text-center">
+                                    <span class="small text-muted">Already have an account?</span> 
+                                    <a class="small font-weight-bold text-success" href="{% url 'login' %}">Login Here</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Format Django fields cleanly */
+    .django-form-wrapper input, .django-form-wrapper select {
+        display: block; width: 100%; padding: 0.5rem 1rem; font-size: 1rem;
+        background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 30px; transition: all 0.2s;
+    }
+    .django-form-wrapper input:focus { border-color: #3b82f6; outline: none; background-color: #fff; box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25); }
+    .django-form-wrapper p { margin-bottom: 1rem; }
+    .django-form-wrapper label { font-size: 0.875em; font-weight: 700; color: #334155; margin-bottom: 0.25rem; display: block; }
+    .transition-all { transition: all 0.3s ease; }
+    .transition-all:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3) !important; }
+</style>
+<script src="{% static 'js/register.js' %}" type="text/javascript"></script>
+{% endblock %}

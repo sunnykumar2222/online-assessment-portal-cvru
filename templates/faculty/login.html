@@ -1,0 +1,58 @@
+{% extends 'base_auth.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="card border-0 shadow-lg my-5" style="border-radius: 1rem; overflow: hidden;">
+                <div class="card-body p-0">
+                    <div class="row">
+                        <div class="col-lg-6 d-none d-lg-block bg-login-image" style="background: url('{% static 'img/login.jpg' %}') center center; background-size: cover;">
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="p-5">
+                                <div class="text-center mb-4">
+                                    <h4 class="font-weight-bold text-dark mb-2">Faculty Portal Login</h4>
+                                    <p class="text-muted small">Access your instructor dashboard securely.</p>
+                                </div>
+                                
+                                {% include 'partials/_messages.html' %}
+
+                                <form action="{% url 'faculty-login' %}" method="post">
+                                    {% csrf_token %}
+                                    <div class="form-group mb-4">
+                                        <input type="text" name="username" id="usernamefield" value="{{fieldValues.username}}" placeholder="Username" class="form-control form-control-lg rounded-pill px-4" required>
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        <input type="password" name="password" id="passwordfield" placeholder="Password" class="form-control form-control-lg rounded-pill px-4" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-success btn-lg btn-block rounded-pill font-weight-bold shadow-sm transition-all">Secure Login</button>
+                                </form>
+                                
+                                <hr class="my-4">
+                                
+                                <div class="text-center">
+                                    <a class="small font-weight-bold text-success" href="{% url 'password_reset_faculty' %}">Forgot Password?</a>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <span class="small text-muted">Don't have an account?</span> 
+                                    <a class="small font-weight-bold text-primary" href="{% url 'faculty-register' %}">Register Here</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-all { transition: all 0.3s ease; }
+    .transition-all:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3) !important; }
+    input.form-control:focus { border-color: #10b981; box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25); }
+</style>
+<script src="{% static 'js/register.js' %}" type="text/javascript"></script>
+{% endblock %}
