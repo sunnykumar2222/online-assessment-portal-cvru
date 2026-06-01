@@ -1,6 +1,6 @@
 # 🎓 Online Assessment Portal — CVRU
 
-> **Developed by Sunny Kumar** | B.Tech CSE | Dr. C.V. Raman University, Vaishali, Bihar | 2025
+> **Developed by Sunny Kumar** | B.Tech CSE | Dr. C.V. Raman University, Vaishali, Bihar | 2026
 
 A full-stack online examination portal built with Django for Dr. C.V. Raman University.
 
@@ -27,4 +27,4 @@ A full-stack online examination portal built with Django for Dr. C.V. Raman Univ
 
 ## 📄 License
 This project is licensed under the MIT License.
-Copyright (c) 2025 Sunny Kumar — See LICENSE file for details.
+Copyright (c) 2026 Sunny Kumar — See LICENSE file for details.
